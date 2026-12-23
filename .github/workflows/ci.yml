@@ -20,4 +20,10 @@ jobs:
           node-version: 22
 
       - name: Check JavaScript syntax
-        run: node --check script.js
+        run: |
+          find . -type f -name "*.js" -not -path "./.git/*" -print0 | xargs -0 -r -n1 node --check
+
+      - name: Check project files
+        run: |
+          test -f index.html
+          echo "Project files checked successfully"
