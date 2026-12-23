@@ -1,0 +1,14 @@
+#!/bin/sh
+
+echo "Checking JavaScript files..."
+
+files=$(git diff --cached --name-only --diff-filter=ACMR | grep '\.js$')
+
+for file in $files
+do
+    if [ -f "$file" ]; then
+        node --check "$file" || exit 1
+    fi
+done
+
+echo "Pre-commit checks passed!"
